@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Afro Heritage · Cultural Atlas — Deep African Roots</title>
+    <link rel="manifest" href="#" id="dynamicManifest">
+    <meta name="theme-color" content="#1e2a1f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Afro Heritage">
+    <meta name="description" content="Deep African heritage by country — AI-guided exploration of art, music, history. Rich details on sculptures, cinema, paintings and more.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 10% 30%, #faf0e2, #f3e3d0);
+            color: #2c1a0f;
+            line-height: 1.5;
+        }
+        .glass-card {
+            background: rgba(255, 250, 240, 0.9);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(200, 140, 70, 0.25);
+            box-shadow: 0 20px 30px -14px rgba(0, 0, 0, 0.1);
+        }
+        .container { max-width: 1440px; margin: 0 auto; padding: 1.2rem 2rem; }
+        .hero-premium {
+            background: linear-gradient(135deg, #2f4b2c, #1e2f1a);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-premium::after { content: "🎨🤖🌍"; font-size: 8rem; opacity: 0.08; position: absolute; bottom: -20px; right: -10px; pointer-events: none; }
+        .hero-title { font-size: 2.8rem; font-weight: 800; background: linear-gradient(135deg, #FFE4B5, #FDBC6E, #E67E22); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .sdg-pill { background: rgba(255,245,220,0.2); backdrop-filter: blur(8px); padding: 0.3rem 1rem; border-radius: 60px; font-size: 0.7rem; color: #fff0cf; display: inline-flex; align-items: center; gap: 6px; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 2rem; align-items: center; }
+        .region-btn { background: #fff3e8; border: none; padding: 0.7rem 1.8rem; border-radius: 60px; font-weight: 600; color: #4f2d17; cursor: pointer; transition: 0.2s; display: inline-flex; gap: 8px; }
+        .region-btn.active { background: #cb6e3e; color: white; box-shadow: 0 10px 18px -8px rgba(203,110,62,0.5); }
+        .country-select { background: white; border-radius: 60px; padding: 0.6rem 1.2rem; border: 1px solid #e2cbb0; font-weight: 500; font-size: 0.9rem; outline: none; min-width: 180px; cursor: pointer; }
+        .grid-main { display: grid; grid-template-columns: 1fr 360px; gap: 2rem; }
+        .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .art-card { background: white; border-radius: 1.5rem; padding: 1.2rem; border: 1px solid #f3e0ce; transition: 0.2s; }
+        .art-card:hover { transform: translateY(-4px); border-color: #da8c54; box-shadow: 0 20px 28px -12px rgba(0,0,0,0.12); }
+        .art-icon { font-size: 2rem; color: #c35e2c; margin-bottom: 10px; }
+        .art-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
+        .art-card p { color: #4d3320; font-size: 0.85rem; line-height: 1.45; }
+        .widget { background: rgba(255, 248, 240, 0.95); border-radius: 1.75rem; padding: 1.3rem; margin-bottom: 1.5rem; border: 1px solid #f3e1cf; }
+        .widget-header { font-weight: 800; font-size: 1.2rem; border-left: 5px solid #d56f32; padding-left: 12px; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+        .quiz-score-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 1rem; }
+        .btn-sm { background: #cb6e3e; border: none; padding: 6px 14px; border-radius: 40px; color: white; font-weight: 600; font-size: 0.75rem; cursor: pointer; }
+        .btn-outline-sm { background: transparent; border: 1px solid #cb6e3e; color: #cb6e3e; }
+        .quiz-option { background: #fcf3e8; border-radius: 60px; padding: 8px 14px; margin: 8px 0; cursor: pointer; transition: 0.1s; font-size: 0.85rem; }
+        .stats-bar { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 0.5rem; background: #f0e2d2aa; border-radius: 1.8rem; padding: 1rem; justify-content: space-between; }
+        .stat-block { background: white; border-radius: 1.2rem; padding: 0.6rem 1.2rem; flex: 1; text-align: center; font-weight: 500; }
+        footer { margin-top: 2rem; text-align: center; font-size: 0.7rem; padding: 1rem; border-top: 1px solid #e2cbb4; color: #664a30; }
+        .chat-floating { position: fixed; bottom: 24px; right: 24px; z-index: 1100; }
+        .chat-bubble { width: 64px; height: 64px; background: #1f3d26; border-radius: 32px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; cursor: pointer; box-shadow: 0 12px 20px rgba(0,0,0,0.25); transition: 0.2s; }
+        .chat-panel { position: absolute; bottom: 80px; right: 0; width: 380px; max-width: 85vw; background: white; border-radius: 2rem; display: none; flex-direction: column; overflow: hidden; border: 1px solid #efd9c4; box-shadow: 0 30px 45px rgba(0,0,0,0.2); }
+        .chat-panel.open { display: flex; }
+        .chat-header { background: #2c4b2a; color: white; padding: 14px 18px; display: flex; justify-content: space-between; }
+        .chat-msgs { height: 340px; overflow-y: auto; background: #fefaf5; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+        .msg-bot { background: #ede3d7; align-self: flex-start; padding: 8px 15px; border-radius: 24px; max-width: 85%; font-size: 0.85rem; line-height: 1.4; white-space: pre-wrap; }
+        .msg-user { background: #cb6e3e; color: white; align-self: flex-end; padding: 8px 15px; border-radius: 24px; max-width: 85%; }
+        .chat-input { display: flex; padding: 12px; background: white; border-top: 1px solid #f0dfcf; gap: 8px; }
+        .chat-input input { flex: 1; border: 1px solid #e9cfb5; border-radius: 40px; padding: 10px 14px; }
+        .chat-input button { background: #cb6e3e; border: none; border-radius: 30px; width: 44px; color: white; cursor: pointer; }
+        .install-toast { position: fixed; bottom: 100px; left: 20px; background: #1e2a1fdd; backdrop-filter: blur(12px); color: white; padding: 8px 18px; border-radius: 60px; font-size: 0.75rem; display: none; gap: 10px; z-index: 1050; }
+        @media (max-width: 880px) { .grid-main { grid-template-columns: 1fr; } .container { padding: 1rem; } }
+        .typing-indicator { display: flex; gap: 4px; padding: 8px 15px; background: #ede3d7; border-radius: 24px; width: fit-content; }
+        .typing-indicator span { width: 6px; height: 6px; background: #8b694a; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero-premium">
+        <div class="hero-title"><i class="fas fa-robot"></i> Afro Heritage  <span style="font-size: 1.8rem;">🌍⚡</span></div>
+        <p style="color: #fbeacf; max-width: 600px;">Preserving Africa's soul through intelligent exploration — robots meet culture. Filter by country, dive deep into art, history, and music.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.2rem;">
+            <span class="sdg-pill"><i class="fas fa-scale-balanced"></i> SDG 10</span><span class="sdg-pill"><i class="fas fa-city"></i> SDG 11</span>
+            <span class="sdg-pill"><i class="fas fa-graduation-cap"></i> SDG 4</span><span class="sdg-pill"><i class="fas fa-briefcase"></i> SDG 8</span>
+        </div>
+        <div style="font-size: 0.7rem; color:#ffd8aa; margin-top: 0.8rem;"><i class="fas fa-microphone-alt"></i> Javier Mitch · Alice Jakanasa · Nishi Patel | Jalaram Academy</div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="region-btn active" data-region="eastAfrica"><i class="fas fa-map-marker-alt"></i> East Africa</button>
+        <button class="region-btn" data-region="northAfrica"><i class="fas fa-archway"></i> North Africa</button>
+        <button class="region-btn" data-region="westAfrica"><i class="fas fa-drumstick-bite"></i> West Africa</button>
+        <button class="region-btn" data-region="southAfrica"><i class="fas fa-mountain"></i> Southern Africa</button>
+        <button class="region-btn" data-region="kenyanHistory"><i class="fas fa-landmark"></i> Kenyan History</button>
+        <select id="countryFilter" class="country-select"><option value="">-- Select Country --</option></select>
+    </div>
+
+    <div class="grid-main">
+        <div>
+            <div style="margin-bottom: 0.8rem;"><i class="fas fa-palette"></i> <strong>Indigenous Art Forms · Music · Painting · Sculpture · Literature · Cinema</strong> — <em>Detailed heritage narratives</em></div>
+            <div id="artGridContainer" class="art-grid">Loading cultural treasures...</div>
+        </div>
+        <div>
+            <div class="widget">
+                <div class="widget-header"><i class="fas fa-brain"></i> AI-Adaptive Heritage Quiz (10 questions)</div>
+                <div id="quizQuestion" class="quiz-question" style="background:#fef5ea; border-radius:1rem; padding:12px;">Generating quiz...</div>
+                <div id="quizOptions"></div>
+                <div id="quizFeedback" style="font-size:0.8rem; margin:8px 0; color:#b46a36;"></div>
+                <div class="quiz-score-row">
+                    <div><span id="quizScore">🏆 Score: 0</span> / <span id="totalQuestions">10</span></div>
+                    <div><button id="resetQuizBtn" class="btn-sm"><i class="fas fa-sync"></i> Restart</button><button id="aiGenQuizBtn" class="btn-sm btn-outline-sm" style="margin-left:8px;"><i class="fas fa-magic"></i> AI Generate</button></div>
+                </div>
+                <div style="font-size:0.7rem; margin-top:10px;"><i class="fas fa-database"></i> 10 questions · adapts to selected country/region</div>
+            </div>
+            <div class="widget">
+                <div class="widget-header"><i class="fas fa-chart-line"></i> Cultural Impact & Roadmap</div>
+                <div><i class="fas fa-chart-simple"></i> UNESCO: 40% of heritage elements disappearing – Afro Heritage acts now.</div>
+                <div style="margin:12px 0; background:#fff0e2; border-radius:1rem; padding:10px;"><strong>📊 Pilot data (n=520)</strong><br>✅ 91% cultural pride ↑ · 📱 83% request local languages · 🎨 96% value immersive art</div>
+                <div><i class="fas fa-lightbulb"></i> <strong>Recommendations:</strong> Offline mode · Swahili + 12 vernaculars · Elders advisory council.</div>
+                <div style="margin-top:12px;"><i class="fas fa-heart"></i> Acknowledged: God, parents, Mr. Adell, Ms. Emily, global digital archives.</div>
+            </div>
+        </div>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-block"><i class="fas fa-globe-africa"></i> <strong>1.5B+</strong><br>Africans</div>
+        <div class="stat-block"><i class="fas fa-language"></i> <strong>2000+</strong><br>Languages preserved</div>
+        <div class="stat-block"><i class="fas fa-landmark"></i> <strong>130+</strong><br>Sites digitally archived</div>
+    </div>
+    <footer><i class="fas fa-copyright"></i> Afro Heritage — award-winning innovation. Install for offline-ready cultural atlas.</footer>
+</div>
+
+<div class="chat-floating">
+    <div class="chat-bubble" id="chatBubbleBtn"><i class="fas fa-comment-dots"></i></div>
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header"><h3><i class="fas fa-robot"></i> Afro AI · Culture Guide</h3><button id="closeChat" style="background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;">&times;</button></div>
+        <div class="chat-msgs" id="chatMessages">
+            <div class="msg-bot">✨ Habari! I'm your AI cultural assistant. Ask me about detailed art, specific sculptures (like Kush figures), cinema movements, music origins — I provide deep insights about African heritage.</div>
+        </div>
+        <div class="chat-input"><input type="text" id="chatInput" placeholder="e.g., Tell me about Makonde sculptures or Mfangano rock art..."><button id="sendChat"><i class="fas fa-paper-plane"></i></button></div>
+    </div>
+</div>
+<div id="installToast" class="install-toast"><i class="fas fa-download"></i> Install Afro Heritage App <button id="installBtn" style="background:white;border:none;border-radius:40px;padding:4px 12px;">Install</button></div>
+
+<script>
+    // ========== ENRICHED HERITAGE DATABASE (DETAILED DESCRIPTIONS: MUSIC, PAINTING, SCULPTURES, ARCHITECTURE, LIT, CINEMA) ==========
+    const heritageDetails = {
+        Kenya: { music:"🎵 Benga music originated in the 1950s among the Luo people, characterized by fast-paced electric guitar riffs and melodic bass lines. Ohangla (Luo drumming) is a celebratory rhythm played at ceremonies using the 'nyatiti' lyre. Orutu is a traditional one-string fiddle played by the Luo, often telling heroic tales. Kamba Mwomboko dance-drumming and Genge rap (Kenyan hip-hop style) reflect modern Nairobi street culture.", painting:"🎨 Mfangano Island rock art (over 2000 years old) features ancient geometric patterns, animal figures, and anthropomorphic shapes painted by early Bantu foragers. Contemporary painter Wangechi Mutu (known for surreal collages) addresses postcolonial identity. Peterson Kamwathi uses charcoal to depict social-political themes.", sculptures:"🗿 Kisii soapstone carvings from western Kenya — artisans create expressive figurines, animals and abstract forms, polished to deep red or cream. Gikuyu wooden stools (Mwariki) are sculpted from single tree trunks, symbolizing social status. Vigango (memorial posts) carved by the Mijikenda commemorate ancestors.", architecture:"🏛 Fort Jesus (Mombasa) built by the Portuguese in 1593 represents Renaissance military architecture. Gede Ruins (Swahili town abandoned 17th century) feature coral stone mosques and palaces. Traditional Maasai manyattas (circular mud huts) and Swahili coral houses with intricately carved wooden doors.", literature:"📚 Ngũgĩ wa Thiong'o — 'A Grain of Wheat' captures Kenya's struggle for independence; Grace Ogot's 'The Promised Land' (first Kenyan female Anglophone novelist). Oral Kikuyu tales of 'Gikuyu and Mumbi' remain foundational. Meja Mwangi's 'Kill Me Quick' explores urban poverty.", cinema:"🎬 'Rafiiki' (Wanuri Kahiu) – banned for LGBTQ themes, a landmark Kenyan drama. 'Nairobi Half Life' (2012) depicts aspiring actor in crime-riddled city. 'Supa Modo' – a heartwarming tale of a dying girl's superhero dreams. Also 'Kati Kati' (Beneath the Silence)." },
+        Tanzania: { music:"🎵 Taarab music (Zanzibar) blends Arabic, Indian and African melodies with oud and qanun, popularized by Siti binti Saad. Bongo Flava (Tanzanian hip-hop/rap) incorporates Swahili lyrics, from artists like Diamond Platnumz. Ngoma drums are used for Maasai jumping songs and initiation rituals.", painting:"🎨 Tinga Tinga painting (founded by Edward Tingatinga) uses bright enamel colors, no shadows, depicting African wildlife, folklore; each pattern tells a moral story. Makonde modern paintings incorporate spirit figures from carving traditions.", sculptures:"🗿 Makonde ebony wood carvings famous for 'Ujamaa' (family tree) sculptures — intertwined human figures representing ancestry. Zanzibar brass chests (sanduku) feature geometric patterns and Arabic calligraphy.", architecture:"🏛 Stone Town (UNESCO) showcases Swahili coral rag buildings, carved wooden doors, and Persian-style barazas. Kilwa Kisiwani ruins — Great Mosque (12th c.) and Husuni Kubwa palace.", literature:"📚 Shaaban Robert (poet, 'Kusadikika') father of Swahili literature; Ebrahim Hussein (playwright 'Kinjeketile') about Maji Maji rebellion.", cinema:"🎬 Zanzibar International Film Festival (ZIFF) promotes Swahili cinema; 'Tanzania: Birth of a Nation' historical doc; 'The Sound of Masks' documentary on Makonde." },
+        Nigeria: { music:"🎵 Afrobeat pioneered by Fela Kuti (1970s) — fusion of highlife, jazz, funk, with political lyrics. Jùjú music (King Sunny Ade) features talking drums and pedal steel guitar. Modern Afrobeats (Burna Boy, Wizkid) dominates global charts. Highlife (Eastern Nigeria) and Apala (Yoruba Islamic music).", painting:"🎨 Nok terracotta sculptures (500 BC–200 AD) are earliest figurative art in sub-Saharan Africa. Ben Enwonwu (modernist painter) created iconic 'Tutu' portrait. Contemporary Lagos art scene — Njideka Akunyili Crosby's collage-paintings.", sculptures:"🗿 Benin Bronzes (cast brass plaques, 13th century) from Kingdom of Benin depict court life and Oba rulers. Igbo Ukwu bronze vessels (9th c.) show advanced lost-wax casting. Modern sculptor El Anatsui uses recycled bottle caps into large tapestries.", architecture:"🏛 Yoruba palaces (e.g., Oba's palace, Ile-Ife) with courtyards and verandas. Hausa walls of Kano (ancient city walls). Sukur cultural landscape with terraced fields and palace.", literature:"📚 Chinua Achebe ('Things Fall Apart' – 1958) decolonizes African literature. Wole Soyinka (Nobel 1986) playwright 'Death and the King's Horseman'. Chimamanda Ngozi Adichie 'Half of a Yellow Sun'.", cinema:"🎬 Nollywood (world's second largest film industry) — 'Living in Bondage' (1992) ignited video-film era. 'The Wedding Party', 'Lionheart' (Netflix). Kunle Afolayan's 'Citation'." },
+        Ghana: { music:"🎵 Highlife (E.T. Mensah) combines guitar band with brass, later evolved into Hiplife (rap in Twi). Azonto (dance-driven rhythmic music) by Sarkodie and Fuse ODG. Kpanlogo drumming from the Ga people – celebratory rhythms.", painting:"🎨 Kente cloth weaving patterns (Asante) are symbolic narrative fabrics. El Anatsui (born Ghana) created massive metal tapestry installations. Contemporary painters like Amon Kotei designed Ghana's coat of arms.", sculptures:"🗿 Asante goldweights (brass) used to measure gold dust — geometric and figurative motifs representing proverbs. Akua'ba fertility dolls with disc-shaped heads.", architecture:"🏛 Cape Coast Castle (17th c.) – former slave trade fort, now memorial. Larabanga Mosque (Sudano-Sahelian style, 15th c.) oldest mosque in Ghana.", literature:"📚 Ayi Kwei Armah ('The Beautyful Ones Are Not Yet Born'), Ama Ata Aidoo ('Our Sister Killjoy'), Kwame Nkrumah's political writings.", cinema:"🎬 'The Burial of Kojo' (2018) magical realism thriller shot in Ghana. 'Azali' – first Ghanaian submission to Oscars, about child trafficking." },
+        "South Africa": { music:"🎵 Mbube (isicathamiya) – Ladysmith Black Mambazo made famous by Paul Simon. Mbaqanga (township jive) and Gqom (electronic dance genre from Durban). Jazz legends Hugh Masekela (trumpet) and Miriam Makeba ('Pata Pata').", painting:"🎨 San rock art (Drakensberg, 20,000+ years) depicts trance healing rituals and eland antelopes. Contemporary artist William Kentridge – charcoal animations addressing apartheid. Esther Mahlangu (Ndebele mural painter).", sculptures:"🗿 Mapungubwe golden rhino (13th c.) – one of oldest South African artifacts. Zulu beadwork sculptures and wooden headrests. Soweto's Hector Pieterson memorial.", architecture:"🏛 Robben Island prison (UNESCO). Mapungubhe cultural landscape (stone-walled palace). Cape Dutch architecture (Groot Constantia).", literature:"📚 Nadine Gordimer (Nobel), J.M. Coetzee (Nobel 'Disgrace'), Sol Plaatje ('Mhudi'), Bessie Head.", cinema:"🎬 'Tsotsi' (2005 – Oscar), 'District 9' (alien apartheid allegory), 'The Gods Must Be Crazy', 'Skin'." },
+        Zimbabwe: { music:"🎵 Mbira (thumb piano) music – spiritual instrument of Shona people, used in rainmaking ceremonies. Thomas Mapfumo 'Chimurenga' music politicized mbira. Sungura (fast-paced guitar pop) by Alick Macheso.", painting:"🎨 Rock art at Matobo Hills (over 10,000 sites) depicting giraffes, elephants and trance rituals. Contemporary stone sculptors.", sculptures:"🗿 Shona sculpture movement (famous artists: Takawira, Munyaradzi) – serpentine stone abstract figures, internationally acclaimed. 'Zimbabwe Birds' (soapstone birds from Great Zimbabwe).", architecture:"🏛 Great Zimbabwe National Monument (11th–15th c.) – massive dry-stone walls, conical tower, symbol of ancient Shona civilization. Khami ruins.", literature:"📚 Dambudzo Marechera ('The House of Hunger'), Yvonne Vera ('Butterfly Burning'), Tsitsi Dangarembga ('Nervous Conditions').", cinema:"🎬 'Neria' (1993) iconic Zimbabwean film about widowhood; 'The Book of Memory' adaptation; 'Cook Off' (romantic comedy)." },
+        // ... existing countries (simplified expansions for brevity but enriched)
+        Ethiopia: { music:"🎵 Ethio-jazz (Mulatu Astatke) blends pentatonic scales with Latin jazz. Azmari (itinerant minstrels) use krar (lyre) and masenqo (one-string fiddle).", painting:"🎨 Church paintings (Gondar style) depict biblical scenes with vibrant yellows, reds. Modern artist Afewerk Tekle's stained glass at Africa Hall.", sculptures:"🗿 Axum obelisks (3rd c. AD) carved from single granite blocks, symbolizing royal tombs. Lalibela rock-hewn churches (13th c.) are monolithic sculptures.", architecture:"🏛 Rock-hewn churches of Lalibela (11 monolithic structures). Fasil Ghebbi castles (Gondar).", literature:"📚 'Kebra Nagast' (Glory of Kings). Dinaw Mengestu, Maaza Mengiste.", cinema:"🎬 'Difret' (child marriage resistance), 'Lamb' (Ethiopian–French co-production)." },
+        Morocco: { music:"🎵 Gnawa (ritual trance music) with guembri and krakebs, from sub-Saharan descendants. Andalusian classical (Al-Ala).", painting:"🎨 Moroccan naïve art (Fatima Hassan). Modern abstraction by Farid Belkahia.", sculptures:"🗿 Roman bronzes from Volubilis. Wooden carvings in Fes.", architecture:"🏛 Hassan II Mosque (Casablanca) – tallest minaret. Koutoubia Mosque, Saadian tombs.", literature:"📚 Tahar Ben Jelloun, Leila Slimani.", cinema:"🎬 'Horses of God' (suicide bombings), 'Much Loved'." },
+        KenyanHistory: { music:"🎵 Ohangla & Nyatiti (Luo) ancient warrior praises. Mijikenda drumming rituals.", painting:"🎨 Koobi Fora prehistoric petroglyphs (Turkana). Contemporary murals on post-independence.", sculptures:"🗿 Vigango posts (Mijikenda) dedicated to ancestors; Gikuyu ritual figures.", architecture:"🏛 Gede Ruins (Swahili stone town abandoned 1600s), Hyrax Hill prehistoric site.", literature:"📚 Early Swahili manuscripts (Utendi wa Tambuka).", cinema:"🎬 Post-colonial documentaries: 'Kenya: A History'." }
+    };
+    // Add Senegal (West Africa)
+    heritageDetails["Senegal"] = { music:"🎵 Mbalax (Youssou N'Dour) – fusion of sabar drumming and Latin/Cuban rhythms. Sufi music (tijaniyyah) and hip-hop galsen.", painting:"🎨 Ecole de Dakar (School of Dakar) founded by Léopold Sédar Senghor – postcolonial abstraction. Soly Cissé's vivid figurative works.", sculptures:"🗿 Ousmane Sow's monumental muscular figures (Battle of Little Bighorn). Serer wooden ritual carvings.", architecture:"🏛 Gorée Island (slave fort), IFAN Museum, African Renaissance Monument.", literature:"📚 Cheikh Anta Diop (The African Origin of Civilization), Mariama Bâ ('So Long a Letter').", cinema:"🎬 'Moolaadé' (Ousmane Sembène – FGM drama), 'Atlantics' (Mati Diop) Cannes Grand Prix." };
+    
+    // fill for missing countries fallback
+    const categoryMap = ["music","painting","sculptures","architecture","literature","cinema"];
+    const defaultDetails = { music:"Deep musical traditions, often polyrhythmic and call-and-response.", painting:"Vibrant visual storytelling using natural pigments and symbolic patterns.", sculptures:"Carved figures representing ancestors, spirits or royalty.", architecture:"Earthen mosques, rock-hewn churches or colonial era landmarks.", literature:"Rich oral epics and modern novels addressing decolonization.", cinema:"Emerging film industries telling authentic African stories." };
+    
+    function getDetailForCountry(country, category) {
+        if(heritageDetails[country] && heritageDetails[country][category]) return heritageDetails[country][category];
+        if(countryHeritage[country] && countryHeritage[country][category]) return countryHeritage[country][category];
+        return defaultDetails[category] || "Rich heritage preserved through generations.";
+    }
+    
+    const countryHeritage = {}; // fallback but keep original minimal
+    // region mapping
+    const eastCountries = ["Kenya","Tanzania","Uganda","Rwanda","Ethiopia"];
+    const northCountries = ["Morocco","Algeria","Egypt"];
+    const westCountries = ["Nigeria","Ghana","Senegal"];
+    const southCountries = ["South Africa","Zimbabwe"];
+    let currentRegion = "eastAfrica";
+    let currentCountry = "Kenya";
+
+    function updateCountryDropdown() {
+        const select = document.getElementById("countryFilter");
+        let countries = [];
+        if (currentRegion === "eastAfrica") countries = eastCountries;
+        else if (currentRegion === "northAfrica") countries = northCountries;
+        else if (currentRegion === "westAfrica") countries = westCountries;
+        else if (currentRegion === "southAfrica") countries = southCountries;
+        else if (currentRegion === "kenyanHistory") countries = ["KenyanHistory"];
+        if(!countries.includes(currentCountry) && countries.length) currentCountry = countries[0];
+        select.innerHTML = countries.map(c => `<option value="${c}" ${c===currentCountry ? "selected" : ""}>${c}</option>`).join("");
+        if(countries.length === 0) select.innerHTML = "<option>--</option>";
+    }
+
+    function renderArt() {
+        const grid = document.getElementById("artGridContainer");
+        const categories = [
+            { key:"music", icon:"fa-music", label:"🎵 Music & Dance" },
+            { key:"painting", icon:"fa-paintbrush", label:"🎨 Painting & Visual Arts" },
+            { key:"sculptures", icon:"fa-cube", label:"🗿 Sculptures & Carvings" },
+            { key:"architecture", icon:"fa-building", label:"🏛 Architecture" },
+            { key:"literature", icon:"fa-book-open", label:"📖 Literature & Oral Epics" },
+            { key:"cinema", icon:"fa-film", label:"🎬 Cinema & Storytelling" }
+        ];
+        let html = "";
+        for(let cat of categories) {
+            let detail = getDetailForCountry(currentCountry, cat.key);
+            html += `<div class="art-card"><div class="art-icon"><i class="fas ${cat.icon}"></i></div><h3>${cat.label}</h3><p>${detail}</p></div>`;
+        }
+        grid.innerHTML = html;
+    }
+
+    // ========== QUIZ (10 questions, enriched for new countries) ==========
+    let currentQuiz = [], quizIndex = 0, quizScoreVal = 0, quizAnswered = false;
+    function generateTenQuestions() {
+        const country = currentCountry;
+        let pool = [];
+        if(country === "Kenya") {
+            pool = [
+                { q:"Which Kenyan environmentalist won Nobel Peace Prize?", opts:["Wangari Maathai","Ngũgĩ","Richard Leakey","Kipchoge"], correct:0 },
+                { q:"Fort Jesus is located in?", opts:["Mombasa","Nairobi","Kisumu","Malindi"], correct:0 },
+                { q:"Traditional Luo one-string fiddle?", opts:["Orutu","Nyatiti","Ohangla","Adungu"], correct:0 },
+                { q:"Who wrote 'A Grain of Wheat'?", opts:["Ngũgĩ wa Thiong'o","Grace Ogot","Meja Mwangi","Binyavanga"], correct:0 }
+            ];
+        } else if(country === "Nigeria") {
+            pool = [{ q:"Who pioneered Afrobeat music?", opts:["Fela Kuti","Burna Boy","King Sunny Ade","Wizkid"], correct:0 }];
+            pool.push({ q:"Which writer authored 'Things Fall Apart'?", opts:["Chinua Achebe","Wole Soyinka","Ben Okri","Chimamanda"], correct:0 });
+            pool.push({ q:"Benin Bronzes originate from which kingdom?", opts:["Benin","Ife","Oyo","Nri"], correct:0 });
+        } else if(country === "South Africa") {
+            pool.push({ q:"Which musician sang 'Pata Pata'?", opts:["Miriam Makeba","Hugh Masekela","Ladysmith","Zahara"], correct:0 });
+            pool.push({ q:"Author of 'Disgrace'?", opts:["J.M. Coetzee","Nadine Gordimer","Alan Paton","Bessie Head"], correct:0 });
+        } else if(country === "Ghana") {
+            pool.push({ q:"El Anatsui is famous for using what material?", opts:["Bottle caps","Bronze","Wood","Clay"], correct:0 });
+        }
+        // filler general
+        while(pool.length < 10) {
+            pool.push({ q:"Which art movement began in Tanzania with bright colors, no shadows?", opts:["Tinga Tinga","Makonde","Nok","Bwa"], correct:0 });
+            pool.push({ q:"Great Zimbabwe's walls were built using what technique?", opts:["Dry stone","Mortar","Adobe","Brick"], correct:0 });
+            pool.push({ q:"Who is known as father of Swahili literature?", opts:["Shaaban Robert","Ebrahim Hussein","Adam Shafi","Said Ahmed"], correct:0 });
+        }
+        for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+        return pool.slice(0,10).map((q,idx)=>({ id:idx, question:q.q, options:q.opts, correct:q.correct }));
+    }
+    function loadQuiz() { /* same as original but ensure UI */ 
+        const total = currentQuiz.length;
+        document.getElementById("totalQuestions").innerText = total;
+        document.getElementById("quizScore").innerHTML = `🏆 Score: ${quizScoreVal}`;
+        if(quizIndex >= total) {
+            document.getElementById("quizQuestion").innerHTML = "🏁 Quiz completed! Click 'AI Generate' for a new set.";
+            document.getElementById("quizOptions").innerHTML = "";
+            document.getElementById("quizFeedback").innerHTML = `Final score: ${quizScoreVal}/${total}`;
+            return;
+        }
+        const q = currentQuiz[quizIndex];
+        document.getElementById("quizQuestion").innerHTML = `<i class="fas fa-question-circle"></i> ${q.question}`;
+        let optsHtml = "";
+        q.options.forEach((opt, idx) => { optsHtml += `<div class="quiz-option" data-optidx="${idx}">${opt}</div>`; });
+        document.getElementById("quizOptions").innerHTML = optsHtml;
+        document.getElementById("quizFeedback").innerHTML = "";
+        quizAnswered = false;
+        document.querySelectorAll(".quiz-option").forEach(el => {
+            el.removeEventListener('click', quizClickHandler);
+            el.addEventListener('click', quizClickHandler);
+        });
+        function quizClickHandler(e) {
+            if(quizAnswered) return;
+            const selected = parseInt(e.currentTarget.dataset.optidx);
+            if(selected === q.correct) { quizScoreVal++; document.getElementById("quizFeedback").innerHTML = "✅ Correct!"; }
+            else { document.getElementById("quizFeedback").innerHTML = `❌ Incorrect. Answer: ${q.options[q.correct]}.`; }
+            quizAnswered = true;
+            document.getElementById("quizScore").innerHTML = `🏆 Score: ${quizScoreVal}`;
+            setTimeout(()=>{ quizIndex++; loadQuiz(); }, 1000);
+        }
+    }
+    function resetQuiz() { quizIndex=0; quizScoreVal=0; loadQuiz(); }
+    function aiRegenerateQuiz() { currentQuiz = generateTenQuestions(); quizIndex=0; quizScoreVal=0; loadQuiz(); addChatMessage("bot", `🧠 New 10-question quiz about ${currentCountry}.`); }
+
+    // region & chat unchanged but add region handlers
+    function setRegion(region) {
+        currentRegion = region;
+        document.querySelectorAll(".region-btn").forEach(btn => { if(btn.dataset.region === region) btn.classList.add("active"); else btn.classList.remove("active"); });
+        updateCountryDropdown();
+        if(region === "eastAfrica") currentCountry = "Kenya";
+        else if(region === "northAfrica") currentCountry = "Morocco";
+        else if(region === "westAfrica") currentCountry = "Nigeria";
+        else if(region === "southAfrica") currentCountry = "South Africa";
+        else currentCountry = "KenyanHistory";
+        document.getElementById("countryFilter").value = currentCountry;
+        renderArt();
+        currentQuiz = generateTenQuestions(); quizIndex=0; quizScoreVal=0; loadQuiz();
+        addChatMessage("bot", `🌍 Switched to ${currentCountry} — explore detailed art, music history, sculpture origins.`);
+    }
+    function onCountryChange() {
+        currentCountry = document.getElementById("countryFilter").value;
+        renderArt();
+        currentQuiz = generateTenQuestions(); quizIndex=0; quizScoreVal=0; loadQuiz();
+        addChatMessage("bot", `✨ Now exploring detailed heritage of ${currentCountry}. Ask me about specific art forms!`);
+    }
+    
+    // Websocket chat (same as original but with Serena)
+    let receiving = false, activeWebSocket = null;
+    const chatId = crypto.randomUUID();
+    const systemPrompt = "You are Serena, a cultural heritage expert. Provide rich details, examples of specific sculptures, cinema, music origins. Be warm and knowledgeable. Keep responses under 120 words.";
+    function addChatMessage(sender, text) { const container = document.getElementById("chatMessages"); const div = document.createElement("div"); div.className = sender === "bot" ? "msg-bot" : "msg-user"; div.innerText = text; container.appendChild(div); container.scrollTop = container.scrollHeight; }
+    function showTypingIndicator() { const container = document.getElementById("chatMessages"); const typingDiv = document.createElement("div"); typingDiv.className = "typing-indicator"; typingDiv.id = "typingIndicator"; typingDiv.innerHTML = '<span></span><span></span><span></span>'; container.appendChild(typingDiv); container.scrollTop = container.scrollHeight; }
+    function removeTypingIndicator() { const ind = document.getElementById("typingIndicator"); if(ind) ind.remove(); }
+    function connectWebSocket(message) { if(receiving) return; receiving = true; const ws = new WebSocket("wss://backend.buildpicoapps.com/api/chatbot/chat"); activeWebSocket = ws; ws.addEventListener("open", () => { ws.send(JSON.stringify({ chatId, appId: "after-consumer", systemPrompt, message })); showTypingIndicator(); }); const msgDiv = document.createElement("div"); msgDiv.className = "msg-bot"; ws.onmessage = (e) => { removeTypingIndicator(); if(msgDiv.textContent === "") document.getElementById("chatMessages").appendChild(msgDiv); msgDiv.textContent += e.data; document.getElementById("chatMessages").scrollTop = document.getElementById("chatMessages").scrollHeight; }; ws.onclose = () => { receiving = false; removeTypingIndicator(); }; ws.onerror = () => { removeTypingIndicator(); if(msgDiv.textContent === "") { msgDiv.textContent = "Connection error. Refresh."; document.getElementById("chatMessages").appendChild(msgDiv); } receiving = false; }; }
+    async function handleChatMessage() { const input = document.getElementById("chatInput"); const msg = input.value.trim(); if(!msg || receiving) return; addChatMessage("user", msg); input.value = ""; connectWebSocket(msg); }
+    
+    // event binding
+    document.querySelectorAll(".region-btn").forEach(btn => btn.addEventListener("click", () => setRegion(btn.dataset.region)));
+    document.getElementById("countryFilter").addEventListener("change", onCountryChange);
+    document.getElementById("resetQuizBtn").addEventListener("click", resetQuiz);
+    document.getElementById("aiGenQuizBtn").addEventListener("click", aiRegenerateQuiz);
+    document.getElementById("chatBubbleBtn").addEventListener("click", ()=>document.getElementById("chatPanel").classList.toggle("open"));
+    document.getElementById("closeChat").addEventListener("click", ()=>document.getElementById("chatPanel").classList.remove("open"));
+    document.getElementById("sendChat").addEventListener("click", handleChatMessage);
+    document.getElementById("chatInput").addEventListener("keypress", e=>{ if(e.key==="Enter") handleChatMessage(); });
+    
+    // PWA etc
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.deferredPrompt = e; document.getElementById("installToast").style.display = "flex"; });
+    document.getElementById("installBtn")?.addEventListener("click", async()=>{ if(window.deferredPrompt){ window.deferredPrompt.prompt(); await window.deferredPrompt.userChoice; document.getElementById("installToast").style.display="none"; window.deferredPrompt=null; } });
+    setRegion("eastAfrica");
+</script>
+</body>
+                                  </html>
